@@ -1,0 +1,23 @@
+Teacher Q&A crib notes
+
+Why MVVM? Data binding keeps UI logic separate; ViewModels expose observable properties and commands → easier testing & maintenance.
+
+Offline vs API? Started with mock data (fast UI), then swapped service layer to API client with same interface → minimal UI changes.
+
+Why Docker Compose? Single command brings up consistent API+DB anywhere; containers isolate dependencies; no “works on my machine.”
+
+DB schema init? In containers I call EnsureCreated() so a fresh DB is usable instantly. Locally I use EF migrations for proper versioning.
+
+Security for prod? Use HTTPS, secrets via env vars, restrict CORS, remove EnsureCreated() and rely on migrations, add auth if needed.
+
+Scaling? API is stateless—scale con
+
+Troubleshooting quick refs
+
+Swagger won’t load → check docker compose ps (api should be Up with 0.0.0.0:8080->8080).
+
+500 “Table doesn’t exist” → container DB reset? Restart API; startup runs EnsureCreated().
+
+Port conflict → ensure db has no host port mapping (we removed it); API stays on 8080.
+
+Android emulator HTTP: if you later target Android device/emulator, keep BASE_URL http://10.0.2.2:8080 (emulator’s “localhost”). For Windows desktop, http://localhost:8080.

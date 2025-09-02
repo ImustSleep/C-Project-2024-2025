@@ -1,0 +1,40 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NotesLite.MainPage"
+             Title="Notes">
+
+    <VerticalStackLayout Padding="10">
+
+        <!-- Search Bar -->
+        <SearchBar Placeholder="Search notes..."
+                   TextChanged="OnSearchTextChanged"/>
+
+        <!-- Notes list (scrolls automatically) -->
+        <CollectionView ItemsSource="{Binding FilteredNotes}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnNoteSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" BorderColor="Gray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Content}" 
+                                   LineBreakMode="TailTruncation" 
+                                   MaxLines="2"/>
+                            <HorizontalStackLayout>
+                                <Button Text="Edit"
+                                        Clicked="OnEditNoteClicked"
+                                        CommandParameter="{Binding}"/>
+                                <Button Text="Delete"
+                                        Clicked="OnDeleteNoteClicked"
+                                        CommandParameter="{Binding}"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Add Note" Clicked="OnAddNoteClicked"/>
+    </VerticalStackLayout>
+</ContentPage>
